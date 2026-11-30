@@ -34,7 +34,7 @@ function size(f){
   if(f._h){f.style.height=Math.round(f.clientWidth*0.528)+'px';return}
   const d=f.contentDocument; if(!d||!d.body) return;
   f.style.height='3000px';
-  setTimeout(()=>{let b=0;d.body.querySelectorAll('*').forEach(e=>{if(e.childElementCount)return;const r=e.getBoundingClientRect();if(r.height>0&&r.height<2500&&r.width>0)b=Math.max(b,r.bottom)});if(b>0)f.style.height=Math.ceil(b+40)+'px'},150);
+  setTimeout(()=>{let t=1e9,b=0;d.body.querySelectorAll('*').forEach(e=>{if(e.childElementCount)return;const r=e.getBoundingClientRect();if(r.height>0&&r.height<2500&&r.width>0){t=Math.min(t,r.top);b=Math.max(b,r.bottom)}});if(b>0)f.style.height=Math.ceil(b-t+56)+'px'},150);
 }
 S.forEach(s=>{const f=document.createElement('iframe');f._h=s.h;f.setAttribute('scrolling','no');f.title='Glowpip';f.loading='eager';f.srcdoc=s.c;m.appendChild(f);F.push(f);size(f);f.addEventListener('load',()=>{size(f);setTimeout(()=>size(f),1200);setTimeout(()=>size(f),3000)})});
 let t;addEventListener('resize',()=>{clearTimeout(t);t=setTimeout(()=>F.forEach(size),200)});
